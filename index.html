@@ -123,8 +123,8 @@
     const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
     const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 
-    function revealButtons(){installButtons.forEach(b=>b.style.display='inline-flex');}
-    function hideButtons(){installButtons.forEach(b=>b.style.display='none');}
+    function revealButtons(){installButtons.forEach(b=>b.classList.add('show'));}
+function hideButtons(){installButtons.forEach(b=>b.classList.remove('show'));}
     function openHelp(){
       const t=document.getElementById('helpTitle'),s=document.getElementById('helpSteps');
       if(isIOS){t.textContent='Add BatchBuddy on iPhone/iPad';s.innerHTML='<li>Tap the <b>Share</b> button (⬆︎) in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> — BatchBuddy appears like a native app.</li>';}
