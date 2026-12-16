@@ -3,219 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  
+
   <!-- PWA Meta Tags -->
-  <meta name="theme-color" content="#f0f7f2" />
+  <meta name="theme-color" content="#2B4FCB" />
   <meta name="description" content="BatchBuddy makes coaching attendance simple and keeps parents informed with timely absence and late-arrival alerts. No app store download required." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BatchBuddy" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
 
   <title>BatchBuddy — Every student accounted for</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <style>
-    /* Green + Black Brand Palette */
-    :root{--ink:#101b16;--muted:#53675b;--blue:#167447;--blue2:#0d5935;--pale:#e8f5ed;--line:#cfe2d5;--green:#168653;--bg:#f0f7f2;--white:#ffffff;--shadow:0 22px 65px rgba(10,55,31,.12)}
-    
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent}
+    /* ===== BatchBuddy brand palette (from logo) ===== */
+    :root{
+      --ink:#1A2233; --muted:#5B6B7F;
+      --blue:#2B4FCB; --blue2:#1E3DA8; --blue-soft:#E8F0FF;
+      --teal:#16A085; --teal2:#0F7A64; --teal-soft:#E5F5F1;
+      --orange:#F5A623; --orange-soft:#FFF6E4;
+      --line:#E2E8F2; --bg:#F5F8FC; --white:#fff;
+      --shadow:0 22px 65px rgba(20,40,90,.12);
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent}
     a{color:inherit;text-decoration:none}button{font:inherit}
     .container{width:min(1120px,calc(100% - 44px));margin:auto}
-    
-    /* Navigation */
-    .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #cfe2d5}
+
+    /* ===== Top bar ===== */
+    .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
     nav{height:76px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:11px;font:800 21px Manrope,sans-serif;letter-spacing:-.7px;color:var(--ink)}
-    .brand-mark{width:36px;height:36px;border-radius:11px;background:#146b40;display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(20,107,64,.24)}
-    .brand-mark svg{width:20px;height:20px}
-    .nav-links{display:flex;align-items:center;gap:30px;color:#35483c;font-size:14px;font-weight:600}
-    .nav-links a:hover{color:#168653}
-    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;background:#167447;color:#fff;font-weight:700;font-size:14px;box-shadow:0 7px 16px rgba(22,116,71,.2);transition:.2s;border:none;cursor:pointer}
-    .nav-cta:hover,.btn:hover{background:#0d5935;transform:translateY(-1px)}
-    .btn.secondary{background:#edf6f0;color:#101b16;border:1px solid #cfe2d5;box-shadow:none}
-    .btn.secondary:hover{border-color:#83b99a;background:#e2f1e7}
-    .menu-btn{display:none;border:0;background:#edf6f0;font-size:24px;color:#101b16;width:40px;height:40px;border-radius:8px;align-items:center;justify-content:center}
+    .brand{display:flex;align-items:center}
+    .brand-logo{height:48px;width:auto;display:block}
+    .nav-links{display:flex;align-items:center;gap:30px;color:#44546A;font-size:14px;font-weight:600}
+    .nav-links a:hover{color:var(--blue)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;box-shadow:0 7px 16px rgba(43,79,203,.22);transition:.2s;border:none;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:var(--blue2);transform:translateY(-1px)}
+    .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .btn.secondary:hover{border-color:#b9c8e4;background:#f7faff}
+    .menu-btn{display:none;border:0;background:var(--blue-soft);font-size:24px;color:var(--ink);width:40px;height:40px;border-radius:8px;align-items:center;justify-content:center}
 
-    /* Hero */
-    .hero{background:radial-gradient(ellipse at 75% 15%,#dcefe2 0,transparent 43%),linear-gradient(180deg,#f0f7f2 0%,#fff 100%);padding:86px 0 82px;overflow:hidden}
+    /* ===== Hero ===== */
+    .hero{background:radial-gradient(ellipse at 75% 15%,#e3ecff 0,transparent 43%),linear-gradient(180deg,#f5f8fc 0%,#fff 100%);padding:86px 0 82px;overflow:hidden}
     .hero-grid{display:grid;grid-template-columns:1fr 1.03fr;gap:62px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e3f2e8;color:#155f3b;border:1px solid #c8e3d1;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700;letter-spacing:.25px}
-    .dot{width:7px;height:7px;border-radius:50%;background:#168653}
-    .hero h1{font:800 clamp(42px,5vw,62px)/1.1 Manrope,sans-serif;letter-spacing:-2.8px;margin:22px 0 18px;max-width:570px;color:var(--ink)}
-    .hero h1 span{color:#167447}
-    .hero-copy{font-size:17px;color:#53675b;max-width:500px;line-height:1.8}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);color:var(--blue);border:1px solid #d8e4ff;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700;letter-spacing:.25px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+    .hero h1{font:800 clamp(42px,5vw,62px)/1.1 Manrope,sans-serif;letter-spacing:-2.8px;margin:22px 0 18px;max-width:570px}
+    .hero h1 span{color:var(--teal)}
+    .hero-copy{font-size:17px;color:var(--muted);max-width:500px;line-height:1.8}
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:29px 0 20px}
-    .trust{font-size:13px;color:#53675b;display:flex;align-items:center;gap:9px}
-    .trust svg{color:#168653}
+    .trust{font-size:13px;color:#77859a;display:flex;align-items:center;gap:9px}
+    .trust svg{color:var(--teal)}
 
-    /* Visual / Dashboard */
+    /* ===== Dashboard mock ===== */
     .visual{position:relative;min-height:435px;display:flex;align-items:center;justify-content:center}
-    .dashboard{width:100%;max-width:510px;background:#fff;border:1px solid #cfe2d5;border-radius:19px;box-shadow:var(--shadow);padding:20px;transform:rotate(1deg);position:relative;z-index:2}
-    .dash-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid #dcebe0}
+    .dashboard{width:100%;max-width:510px;background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);padding:20px;transform:rotate(1deg);position:relative;z-index:2}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid #eef2f8}
     .dash-title{font:800 15px Manrope}
-    .date-pill{font-size:10px;color:#40574a;background:#edf5ef;padding:6px 9px;border-radius:7px}
+    .date-pill{font-size:10px;color:#6b7b91;background:#f4f7fb;padding:6px 9px;border-radius:7px}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
-    .stat{background:#eff6f1;border-radius:11px;padding:12px}
-    .stat small{display:block;color:#617568;font-size:10px}
-    .stat b{font:800 22px Manrope;display:block;margin-top:4px;color:var(--ink)}
-    .stat em{font-size:9px;color:#167447;font-style:normal}
+    .stat{background:#f7f9fd;border-radius:11px;padding:12px}
+    .stat small{display:block;color:#8290a3;font-size:10px}
+    .stat b{font:800 22px Manrope;display:block;margin-top:4px}
+    .stat em{font-size:9px;color:var(--teal);font-style:normal}
     .student-head,.student{display:grid;grid-template-columns:1.7fr .8fr .8fr;align-items:center;gap:8px}
-    .student-head{font-size:9px;color:#667a6d;padding:7px 9px}
-    .student{padding:10px 9px;border-top:1px solid #e0ece3;font-size:11px;color:var(--ink)}
+    .student-head{font-size:9px;color:#94a0b1;padding:7px 9px}
+    .student{padding:10px 9px;border-top:1px solid #f0f3f8;font-size:11px}
     .student-name{display:flex;align-items:center;gap:8px;font-weight:700}
-    .avatar{width:25px;height:25px;border-radius:8px;background:#e2f0e6;color:#155f3b;display:grid;place-items:center;font-size:9px;font-weight:700}
+    .avatar{width:25px;height:25px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:9px;font-weight:700}
     .status{font-size:9px;font-weight:700;padding:4px 7px;border-radius:20px;width:max-content}
-    .status.present{background:#e1f1e6;color:#155f3b}
-    .status.absent{background:#fff0ed;color:#d65c4b}
-    .status.late{background:#fff6e4;color:#b67a13}
-    .float-card{position:absolute;z-index:3;background:#fff;border:1px solid #d5e6da;box-shadow:0 15px 40px rgba(10,55,31,.12);border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:11px}
+    .present{background:var(--teal-soft);color:var(--teal2)}
+    .absent{background:#fff0ed;color:#d65c4b}
+    .late{background:var(--orange-soft);color:#b67a13}
+    .float-card{position:absolute;z-index:3;background:#fff;border:1px solid #e8edf5;box-shadow:0 15px 40px rgba(20,40,90,.11);border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:11px}
     .float-card.one{right:-8px;top:26px}
     .float-card.two{left:-22px;bottom:35px}
-    .float-icon{height:34px;width:34px;border-radius:10px;background:#e2f1e7;color:#167447;display:grid;place-items:center;font-size:17px}
-    .float-card strong{font-size:11px;display:block;color:var(--ink)}
-    .float-card small{font-size:9px;color:#617568;display:block}
-    .orb{position:absolute;width:340px;height:340px;background:#e5f2e9;border-radius:50%;right:4%;top:8%;z-index:0}
+    .float-icon{height:34px;width:34px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:17px}
+    .float-card strong{font-size:11px;display:block}
+    .float-card small{font-size:9px;color:#8190a3;display:block}
+    .orb{position:absolute;width:340px;height:340px;background:#e8f0ff;border-radius:50%;right:4%;top:8%;z-index:0}
 
-    /* Sections */
+    /* ===== Sections ===== */
     section{padding:84px 0}
     .section-head{text-align:center;max-width:670px;margin:0 auto 42px}
-    .kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#167447;font-weight:800}
-    .section-head h2{font:800 clamp(30px,4vw,42px)/1.2 Manrope;letter-spacing:-1.5px;margin:12px 0;color:var(--ink)}
-    .section-head p{color:#53675b;margin:0;font-size:16px}
+    .kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--teal);font-weight:800}
+    .section-head h2{font:800 clamp(30px,4vw,42px)/1.2 Manrope;letter-spacing:-1.5px;margin:12px 0}
+    .section-head p{color:var(--muted);margin:0;font-size:16px}
     .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-    .step{padding:23px 20px;border:1px solid #cfe2d5;border-radius:15px;background:#fff;transition:.2s}
-    .step:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(10,55,31,.09)}
-    .step-num{height:34px;width:34px;border-radius:10px;background:#e4f2e8;color:#167447;display:grid;place-items:center;font-weight:800;font-size:13px}
-    .step h3{font:800 16px Manrope;margin:19px 0 8px;color:var(--ink)}
-    .step p{font-size:13px;color:#53675b;margin:0;line-height:1.75}
-    
-    /* Features */
-    .feature-band{background:#f0f7f2}
+    .step{padding:23px 20px;border:1px solid var(--line);border-radius:15px;background:#fff;transition:.2s}
+    .step:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(20,40,90,.09)}
+    .step-num{height:34px;width:34px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:13px}
+    .step h3{font:800 16px Manrope;margin:19px 0 8px}
+    .step p{font-size:13px;color:var(--muted);margin:0;line-height:1.75}
+
+    /* ===== Parent alerts ===== */
+    .feature-band{background:var(--bg)}
     .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
-    .feature-copy h2{font:800 39px/1.2 Manrope;letter-spacing:-1.5px;margin:12px 0;color:var(--ink)}
-    .feature-copy>p{color:#53675b;font-size:15px}
+    .feature-copy h2{font:800 39px/1.2 Manrope;letter-spacing:-1.5px;margin:12px 0}
+    .feature-copy>p{color:var(--muted);font-size:15px}
     .check-list{list-style:none;padding:0;margin:24px 0}
-    .check-list li{display:flex;gap:11px;align-items:flex-start;margin:13px 0;color:#35483c;font-size:14px}
-    .check{width:21px;height:21px;flex:none;border-radius:50%;background:#e1f1e6;color:#167447;display:grid;place-items:center;font-size:12px;font-weight:800}
-    .phone-stage{background:#e4f1e8;border-radius:22px;padding:36px;display:flex;justify-content:center;position:relative;overflow:hidden}
-    .phone{width:250px;background:#fff;border:7px solid #15231a;border-radius:30px;padding:17px 13px 20px;box-shadow:0 20px 45px rgba(21,35,26,.25);position:relative;z-index:1}
-    .phone-notch{height:13px;width:80px;background:#15231a;border-radius:0 0 12px 12px;margin:-17px auto 16px}
-    .wa-head{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid #dcebe0}
-    .wa-logo{width:28px;height:28px;background:#167447;color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
-    .wa-head b{font-size:11px;display:block;color:var(--ink)}
-    .wa-head small,.chat-date{font-size:9px;color:#64796b}
-    .chat-date{text-align:center;margin:13px}
-    .bubble{background:#edf5ef;border-radius:10px 10px 10px 2px;padding:10px;font-size:10px;color:#263b2e;line-height:1.6;margin-bottom:10px}
-    .bubble.reply{margin-left:35px;background:#dff0e4;border-radius:10px 10px 2px 10px}
-    .bubble small{display:block;text-align:right;color:#657b6b;font-size:8px;margin-top:5px}
+    .check-list li{display:flex;gap:11px;align-items:flex-start;margin:13px 0;color:#45556d;font-size:14px}
+    .check{width:21px;height:21px;flex:none;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:12px;font-weight:800}
+    .phone-stage{background:var(--blue-soft);border-radius:22px;padding:36px;display:flex;justify-content:center;position:relative;overflow:hidden}
+    .phone{width:250px;background:#fff;border:7px solid var(--ink);border-radius:30px;padding:17px 13px 20px;box-shadow:0 20px 45px rgba(20,40,90,.18);position:relative;z-index:1}
+    .phone-notch{height:13px;width:80px;background:var(--ink);border-radius:0 0 12px 12px;margin:-17px auto 16px}
+    .wa-head{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid #edf0f4}
+    .wa-logo{width:28px;height:28px;background:var(--teal);color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
+    .wa-head b{font-size:11px;display:block}
+    .wa-head small{font-size:9px;color:#8793a3}
+    .chat-date{text-align:center;font-size:8px;color:#94a0ae;margin:13px}
+    .bubble{background:#eef3fb;border-radius:10px 10px 10px 2px;padding:10px;font-size:10px;color:#33415c;line-height:1.6;margin-bottom:10px}
+    .bubble.reply{margin-left:35px;background:var(--teal-soft);border-radius:10px 10px 2px 10px;color:#1e4d40}
+    .bubble small{display:block;text-align:right;color:#8a9b90;font-size:8px;margin-top:5px}
     .reply-options{display:flex;gap:5px}
-    .reply-options span{font-size:8px;color:#167447;border:1px solid #b9d9c4;border-radius:20px;padding:5px 7px}
-    .feature-note{position:absolute;right:20px;bottom:25px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 10px 25px rgba(10,55,31,.12);font-size:11px;font-weight:700;color:var(--ink);z-index:2}
-    .feature-note span{color:#167447}
+    .reply-options span{font-size:8px;color:var(--teal);border:1px solid #bfe4d8;border-radius:20px;padding:5px 7px}
+    .feature-note{position:absolute;right:20px;bottom:25px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 10px 25px rgba(20,40,90,.12);font-size:11px;font-weight:700;z-index:2}
+    .feature-note span{color:var(--teal)}
 
-    /* Audience */
+    /* ===== Audience ===== */
     .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-    .audience-card{border:1px solid #cfe2d5;border-radius:17px;padding:28px;background:#fff}
-    .audience-icon{height:44px;width:44px;border-radius:13px;background:#e4f2e8;color:#167447;display:grid;place-items:center;font-size:21px}
-    .audience-card h3{font:800 20px Manrope;margin:18px 0 8px;color:var(--ink)}
-    .audience-card p{font-size:14px;color:#53675b;margin:0}
+    .audience-card{border:1px solid var(--line);border-radius:17px;padding:28px;background:#fff}
+    .audience-icon{height:44px;width:44px;border-radius:13px;background:var(--orange-soft);color:#d98a10;display:grid;place-items:center;font-size:21px}
+    .audience-card h3{font:800 20px Manrope;margin:18px 0 8px}
+    .audience-card p{font-size:14px;color:var(--muted);margin:0}
 
-    /* Download & FAQ */
-    .download{background:linear-gradient(125deg,#0d5935,#167447);color:#fff;text-align:center;padding:72px 0}
+    /* ===== Install CTA ===== */
+    .download{background:linear-gradient(125deg,var(--blue),var(--teal));color:#fff;text-align:center;padding:72px 0}
     .download h2{font:800 clamp(30px,4vw,43px) Manrope;letter-spacing:-1.4px;margin:0 0 12px}
-    .download p{color:#e0f0e5;max-width:590px;margin:0 auto 25px}
-    .download .btn{background:#e8f5ed;color:#104b2e;box-shadow:none}
-    .download .btn:hover{background:#d7ecde}
-    .download-note{font-size:11px;color:#d5eadc;margin-top:14px}
+    .download p{color:#e3edf7;max-width:590px;margin:0 auto 25px}
+    .download .btn{background:#fff;color:var(--blue);box-shadow:none}
+    .download .btn:hover{background:#f0f5ff}
+    .download-note{font-size:11px;color:#cfe0f2;margin-top:14px}
     .download-note a{color:#fff;text-decoration:underline}
+
+    /* ===== FAQ ===== */
     .faq{max-width:800px;margin:auto}
-    .faq-item{border-bottom:1px solid #cfe2d5}
+    .faq-item{border-bottom:1px solid var(--line)}
     .faq-q{width:100%;border:0;background:none;text-align:left;padding:19px 3px;display:flex;justify-content:space-between;gap:20px;font-weight:700;color:var(--ink);cursor:pointer}
-    .faq-q span:last-child{color:#167447;font-size:20px;transition:.2s}
-    .faq-a{display:none;color:#53675b;font-size:14px;padding:0 30px 18px 3px}
+    .faq-q span:last-child{color:var(--blue);font-size:20px;transition:.2s}
+    .faq-a{display:none;color:var(--muted);font-size:14px;padding:0 30px 18px 3px}
     .faq-item.open .faq-a{display:block}
     .faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
 
-    /* Footer */
-    footer{padding:29px 0;border-top:1px solid #cfe2d5}
+    /* ===== Footer ===== */
+    footer{padding:29px 0;border-top:1px solid var(--line)}
     .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .footer-copy{font-size:12px;color:#64796b}
-    .footer-links{display:flex;gap:20px;font-size:12px;color:#40574a}
-    .footer-links a:hover{color:#168653}
+    .brand-logo.small{height:40px}
+    .footer-copy{font-size:12px;color:#8a96a8}
+    .footer-links{display:flex;gap:20px;font-size:12px;color:#66758a}
+    .footer-links a:hover{color:var(--blue)}
 
-    /* PWA Install Button Visibility */
-    .install-btn { display: none !important; }
+    /* Hide install buttons until browser offers the PWA install */
+    .install-btn{display:none !important}
 
-    /* Responsive */
-    @media(max-width:850px){
-      .hero-grid{grid-template-columns:1fr;gap:25px}
-      .hero{padding-top:65px}
-      .hero-copy{max-width:650px}
-      .visual{min-height:400px}
-      .dashboard{max-width:560px}
-      .steps{grid-template-columns:repeat(2,1fr)}
-      .feature-grid{gap:30px}
-      .nav-links{gap:17px}
-      .nav-links a{font-size:13px}
-    }
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:25px}.hero{padding-top:65px}.hero-copy{max-width:650px}.visual{min-height:400px}.dashboard{max-width:560px}.steps{grid-template-columns:repeat(2,1fr)}.feature-grid{gap:30px}.nav-links{gap:17px}.nav-links a{font-size:13px}}
     @media(max-width:620px){
       .container{width:min(100% - 34px,540px)}
       nav{height:66px}
+      .brand-logo{height:40px}
       .menu-btn{display:flex}
-      .nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 24px 22px;background:#fff;border-bottom:1px solid #cfe2d5;flex-direction:column;align-items:stretch;gap:16px}
+      .nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 24px 22px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}
       .nav-links.show{display:flex}
       .nav-links .nav-cta{text-align:center}
-      .hero{padding:53px 0 48px}
-      .hero h1{font-size:43px;letter-spacing:-2px}
-      .hero-copy{font-size:15px}
+      .hero{padding:53px 0 48px}.hero h1{font-size:43px;letter-spacing:-2px}.hero-copy{font-size:15px}
       .visual{min-height:340px;margin:0 -8px}
-      .dashboard{padding:13px;border-radius:14px}
-      .stat{padding:9px}
-      .stat b{font-size:18px}
-      .student{font-size:9px;padding:8px 4px}
-      .student-head{font-size:8px;padding:5px 4px}
-      .float-card{padding:9px 10px}
-      .float-card.one{right:0;top:2px}
-      .float-card.two{left:0;bottom:0}
-      .float-card strong{font-size:9px}
-      .float-card small{font-size:8px}
+      .dashboard{padding:13px;border-radius:14px}.stat{padding:9px}.stat b{font-size:18px}
+      .student{font-size:9px;padding:8px 4px}.student-head{font-size:8px;padding:5px 4px}
+      .float-card{padding:9px 10px}.float-card.one{right:0;top:2px}.float-card.two{left:0;bottom:0}
+      .float-card strong{font-size:9px}.float-card small{font-size:8px}
       .orb{width:260px;height:260px;right:5%;top:12%}
-      section{padding:62px 0}
-      .section-head{margin-bottom:30px}
-      .section-head h2{font-size:32px}
-      .steps{gap:10px}
-      .step{padding:17px 14px}
-      .step h3{font-size:14px}
-      .step p{font-size:12px}
-      .feature-grid{grid-template-columns:1fr;gap:27px}
-      .feature-copy h2{font-size:32px}
-      .phone-stage{padding:25px}
-      .feature-note{right:8px;bottom:12px}
-      .audience-grid{grid-template-columns:1fr}
-      .audience-card{padding:22px}
+      section{padding:62px 0}.section-head{margin-bottom:30px}.section-head h2{font-size:32px}
+      .steps{gap:10px}.step{padding:17px 14px}.step h3{font-size:14px}.step p{font-size:12px}
+      .feature-grid{grid-template-columns:1fr;gap:27px}.feature-copy h2{font-size:32px}
+      .phone-stage{padding:25px}.feature-note{right:8px;bottom:12px}
+      .audience-grid{grid-template-columns:1fr}.audience-card{padding:22px}
       .download{padding:60px 0}
-      .footer-inner{align-items:flex-start;flex-direction:column}
-      .footer-links{flex-wrap:wrap}
+      .footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}
       .hero-actions .btn{padding:11px 14px;font-size:13px}
     }
   </style>
 </head>
 <body>
-  <!-- Responsive Navigation -->
   <div class="nav-wrap">
     <div class="container">
       <nav>
-        <a class="brand" href="#home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16.5l4.5 4.5L23 11.5" /></svg>
-          </span>
-          BatchBuddy
+        <a class="brand" href="#home" aria-label="BatchBuddy home">
+          <img class="brand-logo" src="/logo.png" alt="BatchBuddy — Coaching, Attendance, Notifications">
         </a>
         <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
         <div class="nav-links" id="navLinks">
@@ -228,7 +206,7 @@
       </nav>
     </div>
   </div>
-  
+
   <main>
     <header class="hero" id="home"><div class="container hero-grid">
       <div><div class="eyebrow"><span class="dot"></span> NO APP STORE REQUIRED</div>
@@ -255,7 +233,7 @@
 
     <section id="how"><div class="container"><div class="section-head"><div class="kicker">How it works</div><h2>Less paperwork. More peace of mind.</h2><p>A simple attendance routine, with timely parent communication built right in.</p></div>
       <div class="steps">
-        <article class="step"><div class="step-num">01</div><h3>Open & Install</h3><p>Open BatchBuddy in your browser and tap "Install" or "Add to Home Screen". No app store download needed.</p></article>
+        <article class="step"><div class="step-num">01</div><h3>Open &amp; Install</h3><p>Open BatchBuddy in your browser and tap "Install" or "Add to Home Screen". No app store download needed.</p></article>
         <article class="step"><div class="step-num">02</div><h3>Mark who arrived</h3><p>Open today's batch and tap the students who are present. Keep the process quick and familiar.</p></article>
         <article class="step"><div class="step-num">03</div><h3>Absences detected</h3><p>Students not marked present by your chosen cut-off are flagged automatically.</p></article>
         <article class="step"><div class="step-num">04</div><h3>Parents informed</h3><p>Send an absence alert to parents and record their response alongside attendance.</p></article>
@@ -296,21 +274,23 @@
       <div class="faq-item"><button class="faq-q"><span>Does it work without internet?</span><span>＋</span></button><div class="faq-a">Yes. As a PWA, BatchBuddy caches essential files so you can open the app and mark attendance even with a spotty connection. It will sync automatically when you're back online.</div></div>
     </div></div></section>
   </main>
-  
-  <footer><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16.5l4.5 4.5L23 11.5" /></svg></span>BatchBuddy</a><div class="footer-copy">© <span id="year"></span> BatchBuddy. Attendance made simpler.</div><div class="footer-links"><a href="#how">How it works</a><a href="#faq">FAQs</a><a href="mailto:hello@batchbuddy.in">Contact</a></div></div></footer>
+
+  <footer><div class="container footer-inner">
+    <a class="brand" href="#home"><img class="brand-logo small" src="/logo.png" alt="BatchBuddy"></a>
+    <div class="footer-copy">© <span id="year"></span> BatchBuddy. Attendance made simpler.</div>
+    <div class="footer-links"><a href="#how">How it works</a><a href="#faq">FAQs</a><a href="mailto:hello@batchbuddy.in">Contact</a></div>
+  </div></footer>
 
   <script>
-    // 1. Mobile Menu Toggle (Safeguarded against null errors)
+    // Mobile menu
     const menuBtn = document.querySelector('.menu-btn');
     const navLinks = document.querySelector('.nav-links');
-    
     if (menuBtn && navLinks) {
       menuBtn.addEventListener('click', () => {
         const open = navLinks.classList.toggle('show');
         menuBtn.setAttribute('aria-expanded', String(open));
         menuBtn.textContent = open ? '×' : '☰';
       });
-      
       document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
         navLinks.classList.remove('show');
         menuBtn.setAttribute('aria-expanded', 'false');
@@ -318,46 +298,34 @@
       }));
     }
 
-    // 2. FAQ Accordion
+    // FAQ accordion
     document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('open')));
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // 3. PWA Service Worker Registration
+    // Service worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').then(registration => {
-          console.log('SW registered: ', registration);
-        }).catch(registrationError => {
-          console.log('SW registration failed: ', registrationError);
-        });
+        navigator.serviceWorker.register('/sw.js').then(reg => console.log('SW registered:', reg))
+          .catch(err => console.log('SW registration failed:', err));
       });
     }
 
-    // 4. PWA Install Prompt Logic
+    // PWA install prompt
     let deferredPrompt;
     const installButtons = document.querySelectorAll('.install-btn');
-
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      // Show all install buttons when the browser supports installation
       installButtons.forEach(btn => btn.style.display = 'inline-flex');
     });
-
-    installButtons.forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
-          if (outcome === 'accepted') {
-            console.log('User accepted the install prompt');
-          }
-          deferredPrompt = null;
-          installButtons.forEach(b => b.style.display = 'none');
-        }
-      });
-    });
-
+    installButtons.forEach(btn => btn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') console.log('User accepted the install prompt');
+      deferredPrompt = null;
+      installButtons.forEach(b => b.style.display = 'none');
+    }));
     window.addEventListener('appinstalled', () => {
       installButtons.forEach(btn => btn.style.display = 'none');
       console.log('BatchBuddy was installed successfully');
