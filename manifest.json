@@ -1,6 +1,6 @@
 {
-  "name": "ClassTrack",
-  "short_name": "ClassTrack",
+  "name": "BatchBuddy",
+  "short_name": "BatchBuddy",
   "description": "Simple coaching attendance and parent alerts.",
   "start_url": "/",
   "display": "standalone",
