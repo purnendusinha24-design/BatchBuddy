@@ -920,6 +920,16 @@
         }
       }
 
+      /* ---------- Landing Page visibility ---------- */
+      .landing-page {
+        display: block;
+      }
+      /* Hide landing page when installed as PWA (standalone) */
+      @media all and (display-mode: standalone) {
+        .landing-page { display: none !important; }
+      }
+      body.navigator-standalone .landing-page { display: none !important; }
+
       /* ---------- App Auth ---------- */
       .auth-wrap {
         min-height: 60vh;
@@ -1152,7 +1162,8 @@
     </style>
   </head>
   <body>
-    <div class="nav-wrap">
+    <div class="landing-page">
+      <div class="nav-wrap">
       <div class="container">
         <nav>
           <a class="brand" href="#home" aria-label="BatchBuddy home"
@@ -1510,6 +1521,7 @@
           </div>
         </div>
       </section>
+      </div>
       <!-- ============ APP: Auth ============ -->
       <section id="app-auth" class="auth-wrap">
         <div class="auth-card">
@@ -1723,11 +1735,19 @@
       const appAuth = document.getElementById('app-auth');
       const appShell = document.getElementById('app-shell');
 
+      const landing = document.querySelector('.landing-page');
+
+      function hideLanding() {
+        if (landing) landing.style.display = 'none';
+      }
+
       function showAuth() {
+        hideLanding();
         appAuth.style.display = 'flex';
         appShell.style.display = 'none';
       }
       function showApp() {
+        hideLanding();
         appAuth.style.display = 'none';
         appShell.style.display = 'flex';
       }
@@ -1794,9 +1814,11 @@
       if (token) {
         showApp();
         loadDashboard();
-      } else {
+      } else if (isStandalone) {
+        // Installed PWA: go straight to login
         showAuth();
       }
+      // Otherwise (browser, no token): landing page stays visible
 
       // ---- Dashboard ----
       const appUser = document.getElementById('app-user');
