@@ -919,6 +919,236 @@
           font-size: 13px;
         }
       }
+
+      /* ---------- App Auth ---------- */
+      .auth-wrap {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .auth-card {
+        width: min(420px, 92%);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 32px 28px;
+        box-shadow: var(--shadow);
+      }
+      .auth-card h2 {
+        font: 800 22px Manrope;
+        margin: 0 0 8px;
+      }
+      .auth-card p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 24px;
+      }
+      .form-group { margin-bottom: 16px; }
+      .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font: inherit;
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--blue);
+      }
+      .auth-error {
+        color: #d65c4b;
+        font-size: 13px;
+        margin-bottom: 12px;
+        display: none;
+      }
+      .auth-toggle {
+        margin-top: 20px;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .auth-toggle a {
+        color: var(--blue);
+        font-weight: 600;
+      }
+
+      /* ---------- App Dashboard ---------- */
+      .app-shell {
+        display: none;
+        flex-direction: column;
+        height: 100vh;
+      }
+      .app-nav {
+        height: 64px;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+      .app-brand {
+        font: 800 18px Manrope;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .app-brand span:first-child { color: var(--blue); }
+      .app-brand span:last-child { color: var(--teal); }
+      .app-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .app-user-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      .app-main {
+        flex: 1;
+        overflow-y: auto;
+        background: var(--bg);
+        padding: 24px;
+      }
+      .app-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+      .app-header h1 {
+        font: 800 24px Manrope;
+        margin: 0 0 4px;
+      }
+      .app-header p { color: var(--muted); margin: 0; font-size: 14px; }
+      .btn-outline {
+        background: #fff;
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+      .stat-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stat-card .v {
+        font: 800 26px Manrope;
+      }
+      .stat-card .l {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .batch-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .batch-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .batch-head h3 { font: 700 16px Manrope; margin: 0; }
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 20px;
+      }
+      .badge.blue { background: var(--blue-soft); color: var(--blue); }
+      .badge.green { background: var(--teal-soft); color: var(--teal2); }
+      .students-list {
+        border-top: 1px solid #f0f3f8;
+        padding-top: 12px;
+      }
+      .student-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #f7f9fc;
+        font-size: 13px;
+      }
+      .student-row:last-child { border-bottom: none; }
+      .student-info { display: flex; align-items: center; gap: 10px; }
+      .attend-btns {
+        display: flex;
+        gap: 6px;
+      }
+      .attend-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .attend-btn.present { color: var(--teal2); border-color: #bfe4d8; }
+      .attend-btn.absent { color: #d65c4b; border-color: #fbd9d4; }
+      .attend-btn.late { color: #b67a13; border-color: #ffe0b3; }
+      .attend-btn.active { border-width: 2px; }
+
+      /* ---------- Modals ---------- */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 40, 90, 0.35);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        backdrop-filter: blur(4px);
+      }
+      .modal {
+        background: #fff;
+        border-radius: 16px;
+        padding: 28px;
+        width: min(460px, 92%);
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal h3 { font: 700 18px Manrope; margin: 0 0 10px; }
+      .modal p { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+      .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+      .hidden { display: none !important; }
+
+      @media (max-width: 640px) {
+        .stats-row { grid-template-columns: repeat(2, 1fr); }
+        .app-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      }
     </style>
   </head>
   <body>
@@ -1280,6 +1510,83 @@
           </div>
         </div>
       </section>
+      <!-- ============ APP: Auth ============ -->
+      <section id="app-auth" class="auth-wrap">
+        <div class="auth-card">
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-sub">Sign in to manage attendance</p>
+          <div class="auth-error" id="auth-error"></div>
+          <form id="auth-form">
+            <div class="form-group">
+              <label for="auth-email">Email</label>
+              <input id="auth-email" type="email" required placeholder="you@school.in" />
+            </div>
+            <div class="form-group">
+              <label for="auth-password">Password</label>
+              <input id="auth-password" type="password" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn" id="auth-submit" style="width:100%">Continue</button>
+          </form>
+          <div class="auth-toggle">
+            <span id="auth-switch-text">Don't have an account?</span>
+            <a href="#" id="auth-switch-link">Create one</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ APP: Shell ============ -->
+      <div id="app-shell" class="app-shell">
+        <nav class="app-nav">
+          <div class="app-brand"><span>batch</span><span>buddy</span></div>
+          <div class="app-user" id="app-user">Teacher <span id="app-user-avatar">T</span></div>
+        </nav>
+        <main class="app-main">
+          <header class="app-header">
+            <div>
+              <h1 id="app-dashboard-title">My Batches</h1>
+              <p id="app-dashboard-sub">Attendance for today</p>
+            </div>
+            <button class="btn btn-outline" id="app-logout" style="padding:8px 14px;font-size:13px;">Sign out</button>
+          </header>
+
+          <div class="stats-row" id="app-stats">
+            <div class="stat-card"><div class="v" id="stat-total">0</div><div class="l">Students</div></div>
+            <div class="stat-card"><div class="v" id="stat-present">0</div><div class="l">Present</div></div>
+            <div class="stat-card"><div class="v" id="stat-absent">0</div><div class="l">Absent</div></div>
+            <div class="stat-card"><div class="v" id="stat-late">0</div><div class="l">Late</div></div>
+          </div>
+
+          <div id="app-batches"></div>
+        </main>
+      </div>
+
+      <!-- ============ MODALS ============ -->
+      <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+          <h3 id="modal-title">New Batch</h3>
+          <p id="modal-desc">Add a batch to start marking attendance</p>
+          <form id="modal-form">
+            <div class="form-group">
+              <label for="modal-name">Batch name</label>
+              <input id="modal-name" type="text" required placeholder="e.g. Grade 7 Math" />
+            </div>
+            <div class="form-group">
+              <label for="modal-time">Time</label>
+              <input id="modal-time" type="text" placeholder="4:00 PM" />
+            </div>
+            <div class="form-group">
+              <label for="modal-days">Days (comma separated)</label>
+              <input id="modal-days" type="text" placeholder="Mon, Wed, Fri" />
+            </div>
+            <input type="hidden" id="modal-institute" />
+            <div class="modal-actions">
+              <button type="button" class="btn btn-outline secondary" id="modal-cancel">Cancel</button>
+              <button type="submit" class="btn">Create</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
     </main>
 
     <footer>
@@ -1402,6 +1709,217 @@
       if (!isStandalone) {
         revealButtons();
       }
+
+      // ============ App Logic ============
+      // Point this at your deployed backend. Same-origin in dev; cross-origin in prod.
+      const API = 'https://batchbuddy-backend.onrender.com/api';
+
+      function escapeHtml(t) {
+        const d = document.createElement('div');
+        d.textContent = t;
+        return d.innerHTML;
+      }
+      const token = localStorage.getItem('bb_token');
+      const appAuth = document.getElementById('app-auth');
+      const appShell = document.getElementById('app-shell');
+
+      function showAuth() {
+        appAuth.style.display = 'flex';
+        appShell.style.display = 'none';
+      }
+      function showApp() {
+        appAuth.style.display = 'none';
+        appShell.style.display = 'flex';
+      }
+
+      async function api(path, opts = {}) {
+        const headers = { 'Content-Type': 'application/json', ...opts.headers };
+        if (token) headers.Authorization = `Bearer ${token}`;
+        const res = await fetch(`${API}${path}`, { ...opts, headers });
+        if (res.status === 401) {
+          localStorage.removeItem('bb_token');
+          showAuth();
+          return null;
+        }
+        return res.json();
+      }
+
+      // ---- Auth ----
+      const authForm = document.getElementById('auth-form');
+      const authError = document.getElementById('auth-error');
+      const authTitle = document.getElementById('auth-title');
+      const authSub = document.getElementById('auth-sub');
+      const authSubmit = document.getElementById('auth-submit');
+      const authSwitchText = document.getElementById('auth-switch-text');
+      const authSwitchLink = document.getElementById('auth-switch-link');
+      let isLogin = true;
+
+      authSwitchLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        isLogin = !isLogin;
+        authTitle.textContent = isLogin ? 'Welcome back' : 'Create account';
+        authSub.textContent = isLogin ? 'Sign in to manage attendance' : 'Join BatchBuddy';
+        authSwitchText.textContent = isLogin
+          ? "Don't have an account?"
+          : 'Already have an account?';
+        authSwitchLink.textContent = isLogin ? 'Create one' : 'Sign in';
+        authSubmit.textContent = isLogin ? 'Continue' : 'Create account';
+        authError.style.display = 'none';
+      });
+
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('auth-email').value;
+        const password = document.getElementById('auth-password').value;
+        const endpoint = isLogin ? '/auth/login' : '/auth/register';
+        const body = isLogin ? { email, password } : { name: email.split('@')[0], email, password, role: 'teacher' };
+
+        const data = await api(endpoint, {
+          method: 'POST',
+          body: JSON.stringify(body),
+        });
+        if (!data) return;
+        if (data.message) {
+          authError.textContent = data.message;
+          authError.style.display = 'block';
+          return;
+        }
+        localStorage.setItem('bb_token', data.token);
+        localStorage.setItem('bb_user', JSON.stringify(data.user));
+        showApp();
+        loadDashboard();
+      });
+
+      // check existing session
+      if (token) {
+        showApp();
+        loadDashboard();
+      } else {
+        showAuth();
+      }
+
+      // ---- Dashboard ----
+      const appUser = document.getElementById('app-user');
+      const appUserAvatar = document.getElementById('app-user-avatar');
+      const appLogout = document.getElementById('app-logout');
+      const batchesEl = document.getElementById('app-batches');
+
+      appLogout.addEventListener('click', () => {
+        localStorage.removeItem('bb_token');
+        localStorage.removeItem('bb_user');
+        showAuth();
+      });
+
+      async function loadDashboard() {
+        const user = JSON.parse(localStorage.getItem('bb_user') || '{}');
+        if (user.name) {
+          appUser.textContent = user.name.charAt(0).toUpperCase() + user.name.slice(1);
+          appUserAvatar.textContent = user.name.charAt(0).toUpperCase();
+        }
+
+        const institutes = await api('/institutes/mine');
+        if (!institutes || institutes.length === 0) {
+          batchesEl.innerHTML = '<p style="color:var(--muted)">No institute found. Create one via the API to get started.</p>';
+          return;
+        }
+        const institute = institutes[0];
+        document.getElementById('modal-institute').value = institute._id;
+
+        const batches = await api('/batches/mine');
+        renderBatches(batches || []);
+      }
+
+      function renderBatches(batches) {
+        if (!batches || batches.length === 0) {
+          batchesEl.innerHTML = `
+            <div class="batch-card">
+              <div style="padding:26px;text-align:center;color:var(--muted)">
+                No batches yet. Create your first batch to begin.
+              </div>
+            </div>`;
+          return;
+        }
+        batchesEl.innerHTML = batches.map(b => {
+          const students = b.students || [];
+          const present = students.filter(s => s._today === 'present').length;
+          return `
+            <div class="batch-card" data-batch="${escapeHtml(b._id)}">
+              <div class="batch-head">
+                <div>
+                  <h3>${escapeHtml(b.name)}</h3>
+                  <div style="font-size:11px;color:var(--muted)">${escapeHtml(b.time || '')} ${b.days ? '· ' + b.days.join(', ') : ''}</div>
+                </div>
+                <span class="badge blue">${students.length} students</span>
+              </div>
+              <div class="students-list">
+                ${students.map(s => `
+                  <div class="student-row" data-student="${s._id}">
+                    <div class="student-info">
+                      <div class="avatar" style="width:26px;height:26px;font-size:10px">${escapeHtml(s.name.charAt(0))}</div>
+                      <div><div style="font-weight:700">${escapeHtml(s.name)}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(s.rollNo || '')}</div></div>
+                    </div>
+                    <div class="attend-btns">
+                      <button class="attend-btn present" data-status="present" onclick="mark('${s._id}','present',this)">P</button>
+                      <button class="attend-btn absent" data-status="absent" onclick="mark('${s._id}','absent',this)">A</button>
+                      <button class="attend-btn late" data-status="late" onclick="mark('${s._id}','late',this)">L</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>`;
+          }).join('');
+      }
+
+      window.mark = async (studentId, status, btn) => {
+        const row = btn.closest('.student-row');
+        const batchId = row.closest('.batch-card').querySelector('h3') ? null : null;
+        // find batch id from parent
+        const batchCard = btn.closest('.batch-card');
+        // we need batch id - store it on the card
+        const batchIdAttr = batchCard.dataset.batch;
+        if (!batchIdAttr) return;
+
+        const res = await api(`/attendance/batch/${batchIdAttr}/mark`, {
+          method: 'POST',
+          body: JSON.stringify([{ studentId, status }]),
+        });
+        if (!res) return;
+
+        // update UI state
+        row.querySelectorAll('.attend-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // refresh stats lightly
+        loadDashboard();
+      };
+
+      // ---- Create batch modal ----
+      const modalOverlay = document.getElementById('modal-overlay');
+      const modalForm = document.getElementById('modal-form');
+      const modalCancel = document.getElementById('modal-cancel');
+
+      modalCancel.addEventListener('click', () => modalOverlay.style.display = 'none');
+      modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.style.display = 'none'; });
+
+      modalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const body = {
+          name: document.getElementById('modal-name').value,
+          time: document.getElementById('modal-time').value,
+          days: document.getElementById('modal-days').value.split(',').map(d => d.trim()).filter(Boolean),
+          institute: document.getElementById('modal-institute').value,
+        };
+        const data = await api('/batches/', { method: 'POST', body: JSON.stringify(body) });
+        if (!data) return;
+        modalOverlay.style.display = 'none';
+        modalForm.reset();
+        loadDashboard();
+      });
+
+      // open create batch via a floating action - reuse nav brand click for now
+      document.querySelector('.app-brand').addEventListener('click', () => {
+        modalOverlay.style.display = 'flex';
+      });
     </script>
   </body>
 </html>
