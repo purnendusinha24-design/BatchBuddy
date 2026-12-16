@@ -1755,13 +1755,24 @@
       async function api(path, opts = {}) {
         const headers = { 'Content-Type': 'application/json', ...opts.headers };
         if (token) headers.Authorization = `Bearer ${token}`;
-        const res = await fetch(`${API}${path}`, { ...opts, headers });
-        if (res.status === 401) {
-          localStorage.removeItem('bb_token');
-          showAuth();
+        try {
+          const res = await fetch(`${API}${path}`, { ...opts, headers });
+          if (res.status === 401) {
+            localStorage.removeItem('bb_token');
+            showAuth();
+            return null;
+          }
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({ message: 'Request failed' }));
+            throw new Error(err.message || 'Request failed');
+          }
+          return res.json();
+        } catch (err) {
+          console.error('API error:', err);
+          authError.textContent = err.message || 'Something went wrong. Try again.';
+          authError.style.display = 'block';
           return null;
         }
-        return res.json();
       }
 
       // ---- Auth ----
