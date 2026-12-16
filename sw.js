@@ -1,4 +1,4 @@
-const CACHE_NAME = 'classtrack-v1';
+const CACHE_NAME = 'BatchBuddy-v1';
 const urlsToCache = [
   '/',
   '/index.html',
