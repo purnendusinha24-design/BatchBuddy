@@ -1,4 +1,4 @@
-const CACHE='batchbuddy-v3';
+const CACHE='batchbuddy-v12';
 const ASSETS=['./','./index.html','./manifest.json','./logo.png','./icon-192.png','./icon-512.png',
 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(ASSETS.map(u=>c.add(u))))));
